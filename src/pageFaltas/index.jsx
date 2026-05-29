@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { Link } from "react-router-dom"
 import Botao from "../Componetes/Botao"
 import Hr from "../Componetes/Hr"
 import Label from "../Componetes/Label"
@@ -37,10 +38,12 @@ const PageFaltas = () => {
               />
 
               <Botao valor="Calcular" onClick={calcular}/>
-              
+
               {valorCalculado !== null && valorCalculado < 50 && <p className="text-red-800">Sua frequência foi de {valorCalculado.toFixed(1)}%</p>}
-              
+
               {valorCalculado !== null && valorCalculado >= 50 && <p className="text-emerald-600">Sua frequência foi de {valorCalculado.toFixed(1)}%</p>}
+
+              <Link to="/" className="text-brand-blue text-sm text-center hover:underline">← Voltar ao início</Link>
 
         </form>
       </main>

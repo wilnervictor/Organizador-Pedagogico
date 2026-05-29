@@ -1,21 +1,26 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import Botao from "../Componetes/Botao";
 import Label from "../Componetes/Label";
 import Titulo from "../Componetes/Titulo";
 import Paragrafo from "../Componetes/Paragrafo";
 import Hr from "../Componetes/Hr";
 
+const ls = (key) => localStorage.getItem(key) ?? "";
+const salvar = (key, value) => localStorage.setItem(key, value);
+const campo = (setter, key) => (v) => { setter(v); salvar(key, v); };
+
 const PagesAulas = () => {
-  const [data, setData] = useState("");
-  const [anoSerie, setAnoSerie] = useState("");
-  const [numeroDaAula, setNumeroDaAula] = useState("");
-  const [areaDeConhecimento, setAreaDeConhecimento] = useState("");
-  const [acolhida, setAcolhida] = useState("");
-  const [leitura, setLeitura] = useState("");
-  const [unidadeTematica, setUnidadeTematica] = useState("");
-  const [objeto, setObjeto] = useState("");
-  const [habilidade, setHabilidade] = useState("");
-  const [desenvolvida, setDesenvolvida] = useState("");
+  const [data, setData] = useState(() => ls("data"));
+  const [anoSerie, setAnoSerie] = useState(() => ls("anoSerie"));
+  const [numeroDaAula, setNumeroDaAula] = useState(() => ls("numeroDaAula"));
+  const [areaDeConhecimento, setAreaDeConhecimento] = useState(() => ls("areaDeConhecimento"));
+  const [acolhida, setAcolhida] = useState(() => ls("acolhida"));
+  const [leitura, setLeitura] = useState(() => ls("leitura"));
+  const [unidadeTematica, setUnidadeTematica] = useState(() => ls("unidadeTematica"));
+  const [objeto, setObjeto] = useState(() => ls("objeto"));
+  const [habilidade, setHabilidade] = useState(() => ls("habilidade"));
+  const [desenvolvida, setDesenvolvida] = useState(() => ls("desenvolvida"));
 
   function gerarPaginar() {
     if (
@@ -131,16 +136,13 @@ const PagesAulas = () => {
     };
   }
 
+  const chaves = ["data","anoSerie","numeroDaAula","areaDeConhecimento","acolhida","leitura","unidadeTematica","objeto","habilidade","desenvolvida"];
+
   function limpar() {
-    setData("");
-    setNumeroDaAula("");
-    setAreaDeConhecimento("");
-    setAcolhida("");
-    setLeitura("");
-    setUnidadeTematica("");
-    setObjeto("");
-    setHabilidade("");
-    setDesenvolvida("");
+    setData(""); setAnoSerie(""); setNumeroDaAula(""); setAreaDeConhecimento("");
+    setAcolhida(""); setLeitura(""); setUnidadeTematica(""); setObjeto("");
+    setHabilidade(""); setDesenvolvida("");
+    chaves.forEach((k) => localStorage.removeItem(k));
   }
 
   return (
@@ -154,70 +156,21 @@ const PagesAulas = () => {
         <Titulo valor="Roteiro de Aula" />
         <Paragrafo valor="Planejamento Pedagógico" />
         <Hr />
-        <Label
-          valor="Data:"
-          type="date"
-          value={data}
-          aoValor={(v) => setData(v)}
-        />
-        <Label
-          valor="Ano/Serie:"
-          type="text"
-          value={anoSerie}
-          aoValor={(v) => setAnoSerie(v)}
-        />
-        <Label
-          valor="Numero/Da Aula:"
-          type="Number"
-          value={numeroDaAula}
-          aoValor={(v) => setNumeroDaAula(v)}
-        />
-        <Label
-          valor="Área Conhecimento:"
-          type="text"
-          value={areaDeConhecimento}
-          aoValor={(v) => setAreaDeConhecimento(v)}
-        />
-        <Label
-          valor="Acolhida:"
-          type="text"
-          value={acolhida}
-          aoValor={(v) => setAcolhida(v)}
-        />
-        <Label
-          valor="Leitura deleite:"
-          type="text"
-          value={leitura}
-          aoValor={(v) => setLeitura(v)}
-        />
-        <Label
-          valor="Prática de linguagem ou unidade temática:"
-          type="text"
-          value={unidadeTematica}
-          aoValor={(v) => setUnidadeTematica(v)}
-        />
-        <Label
-          valor="Objeto de conhecimento:"
-          type="text"
-          value={objeto}
-          aoValor={(v) => setObjeto(v)}
-        />
-        <Label
-          valor="Código da habilidade:"
-          type="text"
-          value={habilidade}
-          aoValor={(v) => setHabilidade(v)}
-        />
-        <Label
-          valor="Atividades desenvolvidas:"
-          type="text"
-          value={desenvolvida}
-          aoValor={(v) => setDesenvolvida(v)}
-        />
+        <Label valor="Data:"          type="date"   value={data}              aoValor={campo(setData,              "data")} />
+        <Label valor="Ano/Serie:"     type="text"   value={anoSerie}          aoValor={campo(setAnoSerie,          "anoSerie")} />
+        <Label valor="Numero/Da Aula:" type="Number" value={numeroDaAula}     aoValor={campo(setNumeroDaAula,      "numeroDaAula")} />
+        <Label valor="Área Conhecimento:" type="text" value={areaDeConhecimento} aoValor={campo(setAreaDeConhecimento,"areaDeConhecimento")} />
+        <Label valor="Acolhida:"      type="text"   value={acolhida}          aoValor={campo(setAcolhida,          "acolhida")} />
+        <Label valor="Leitura deleite:" type="text" value={leitura}           aoValor={campo(setLeitura,           "leitura")} />
+        <Label valor="Prática de linguagem ou unidade temática:" type="text" value={unidadeTematica} aoValor={campo(setUnidadeTematica,"unidadeTematica")} />
+        <Label valor="Objeto de conhecimento:" type="text" value={objeto}     aoValor={campo(setObjeto,            "objeto")} />
+        <Label valor="Código da habilidade:" type="text" value={habilidade}   aoValor={campo(setHabilidade,        "habilidade")} />
+        <Label valor="Atividades desenvolvidas:" type="text" value={desenvolvida} aoValor={campo(setDesenvolvida,  "desenvolvida")} />
          <div className="flex justify-between">
         <Botao valor="Limpar" onClick={limpar} />
         <Botao valor="Gerar Pagina" onClick={gerarPaginar} />
          </div>
+        <Link to="/" className="text-brand-blue text-sm text-center hover:underline">← Voltar ao início</Link>
       </form>
     </>
   );

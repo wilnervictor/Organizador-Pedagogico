@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import PagesAulas from './page'
 import PageFaltas from "./pageFaltas";
+import PageBingo from "./pageBingo";
 import './index.css'
 import App from './App.jsx'
 
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
   {
     path: "/percentua",
     element: <PageFaltas/>
+  },
+  {
+    path: "/bingo",
+    element: <PageBingo />
   },
   {
     path: "*",
