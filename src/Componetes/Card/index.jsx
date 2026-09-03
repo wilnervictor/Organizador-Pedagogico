@@ -6,7 +6,7 @@ const Card = (props) => {
     return (
       <section className="h-screen w-full flex justify-center items-center">
 
-        <section className="h-96 w-80 bg-white rounded-2xl flex flex-col items-center justify-center gap-5 shadow-md sm:w-100">
+        <section className="h-96 w-80 bg-white rounded-2xl flex flex-col items-center justify-center gap-5 shadow-md sm:w-120">
 
         <h1 className="text-brand-blue font-semibold text-[18px] font-mont sm:text-2xl">{props.valor}</h1>
 
